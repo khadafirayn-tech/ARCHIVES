@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 25px 20px 70px 20px;
+}
+
+/* Bar Atas untuk Tombol Tambah Foto */
+.top-bar {
+  max-width: 1000px;
+  margin: 0 auto 10px auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-tambah {
+  color: #888888;
+  border: 1px solid #333333;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-tambah:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Judul ARCHIVES Bergaris Bawah */
+.archive-header {
+  text-align: center;
+  margin-top: 15px;
+  margin-bottom: 50px;
+}
+
+.archive-header h1 {
+  display: inline-block;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #ffffff;
+  padding-bottom: 4px;
+}
+
+/* Grid 3 Kolom Renggang Seperti Contoh */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 45px;
+  row-gap: 45px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.archive-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.archive-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.archive-item img:hover {
+  opacity: 0.85;
+}
+
+/* Angka Tanggal dalam Kurung ala Mesin Tik */
+.archive-item p {
+  margin-top: 16px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.9rem;
+  color: #e0e0e0;
+  letter-spacing: 1px;
+}
+
+/* Responsif di Layar HP */
+@media (max-width: 700px) {
+  .archive-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+    row-gap: 30px;
+  }
+
+  .archive-header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Lightbox Fullscreen */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.95);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.tutup-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 2.2rem;
+  color: #ffffff;
+  cursor: pointer;
+}
